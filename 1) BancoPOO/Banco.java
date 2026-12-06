@@ -14,13 +14,14 @@ public class Banco
       indice++;
      }
     }
-    /*
+    
     public int buscarCuenta(String nombre){
-     int pos;
-     for(int i=0;i<cuentas.length;i++){
+     int pos=-1;
+     for(int i=0;i<indice;i++){
         if(nombre.equals(cuentas[i].getTitular())){
             pos=i;
         }
      }
-    }*/
+     return pos;
+    }
 }

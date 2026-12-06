@@ -11,17 +11,22 @@ public class CuentaCorriente extends CuentaBancaria
     @Override
     public void retirar(double cant){
       if(cant>0){
-       if(cant<=(getSaldo()+limiteSobregiro)){
+       if(cant<=(getSaldo()+(limiteSobregiro-deuda))){
          if(cant<=getSaldo()){  
           setSaldo(getSaldo()-cant);
          }else{ 
-           setSaldo(0); 
-           deuda=cant-getSaldo();
+            deuda=deuda+(cant-getSaldo());
+            setSaldo(0); 
          }
+       }else{
+        System.out.println("Saldo y sobregiro insuficientes");
        }
       }else{
         System.out.println("Solo cantidades positivas son validas");
       }  
+    }
+    public void pagarCheque(double cant){
+     retirar(cant);
     }
     public void mostrarClienteDeuda(){
       if(deuda>0){
